@@ -6,13 +6,13 @@ The variant has an effective reproduction number $R_e$, or the transmissibility 
 
 $R_e$ is calculated by finding the largest eigenvalue from the next-generation matrix with entries $R_{ab}$.
 ```math
-R_{ab} = \left( d^{(a)} + p(1-d^{(a)}) \right) \left( \frac{1}{\gamma}\overline{\nu}(t)\beta^{(a)}M_{ab} \right)
+R_{ab} = \left( d^{(a)} + p(1-d^{(a)}) \right) \left( \frac{1}{\gamma}\overline{\nu}(0)\beta^{(a)}M_{ab} \right)
 ```
 where:
 - $d^{(a)}$ is the probability that an infected individual in age group $a$ develops symptoms
 - $p$ is the infectiousness of an asymptomatic infected individual, relative to a symptomatic infected individual
 - $1/\gamma$ is the mean infectious period
-- $\overline{\nu}(t)$ is the average susceptibility of the whole population to the new variant at the start of the simulation
+- $\overline{\nu}(0)$ is the average susceptibility of the whole population to the new variant at the start of the simulation
 - $\beta^{(a)}$ is the infection rate parameter, reflecting the susceptibility of individuals in age group $a$
 - $M_{ab}$ is the mean daily number of contacts that an individual in age group $b$ has with an individual age group $a$
 
