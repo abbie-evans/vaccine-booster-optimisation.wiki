@@ -4,7 +4,7 @@
 | $d^{(a)}$ | `p_v_symp_a` | probability that an infected individual in age group $a$ develops symptoms | [0.068, 0.015, 0.021, 0.026, 0.067, 0.098, 0.104, 0.094, 0.101, 0.125, 0.193, 0.261, 0.293, 0.539, 0.633, 0.678] | 
 | $p$ | `infec_asymp` | infectiousness of an asymptomatic infected individual, relative to a symptomatic infected individual | 0.255 | 
 | $1/\gamma$ | `mean_infec` | mean infectious period (days) | 9 | 
-| $\overline{\nu}(t)$ | `susceptibility` | average susceptibility of the whole population to the new variant at the start of the simulation | calculated at the start of the simulation | 
+| $\overline{\nu}(0)$ | `susceptibility` | average susceptibility of the whole population to the new variant at the start of the simulation | calculated at the start of the simulation | 
 | $\beta^{(a)}$ | `infec_rate_param` | infection rate parameter, reflecting the susceptibility of individuals in age group $a$ (per day) | [0.186, 0.108, 0.122, 0.131, 0.185, 0.213,  0.217, 0.210, 0.215, 0.233, 0.272, 0.305, 0.318, 0.397, 0.422, 0.430] |
 | $M_{ab}$ | `contactmatrix` | mean daily number of contacts that an individual in age group $b$ has with an individual age group $a$ | contact matrix for UK |
 | $\rho^{(a)}$ | `prop_indivs_a` | the prop of individuals in age group $a$ | [0.05758, 0.06112, 0.05849, 0.05413, 0.06011, 0.06698, 0.06828, 0.06691, 0.06424, 0.06311, 0.06889, 0.06696, 0.05769, 0.05015, 0.05021, 0.08515] |
