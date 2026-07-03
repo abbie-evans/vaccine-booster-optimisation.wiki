@@ -10,7 +10,7 @@
 | $\rho^{(a)}$ | `prop_indivs_a` | the prop of individuals in age group $a$ | [0.05758, 0.06112, 0.05849, 0.05413, 0.06011, 0.06698, 0.06828, 0.06691, 0.06424, 0.06311, 0.06889, 0.06696, 0.05769, 0.05015, 0.05021, 0.08515] |
 | $I^{(b)}$ | `n_infec_sympt` | numbers of individuals in group $b$ that are infectious symptomatic | calculated at the start of the simulation |
 | $A^{(b)}$ | `n_infec_asympt` | numbers of individuals in group $b$ that are infectious asymptomatic | calculated at the start of the simulation |
-| $k$ | `shape_param` | shape parameter linking immunity level and protection against infection/hospitality | 0.25 |
+| $k$ | `shape_param` | shape parameter linking immunity level and protection against infection/hospitality | 2.5 |
 | $n_{50_1}$ | `n50_ag_infec` | immunity level at which 50% protection is conferred against infection | 0.091 |
 | $n_{50_2}$ | `n50_ag_hd` | immunity level at which 50% protection is conferred against hospitalisation and death | 0.021 |
 | $t_s$ | `decay_switch` | period of switching between the fast and slow decays (days) | 75 |
