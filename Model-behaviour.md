@@ -6,7 +6,7 @@ The variant has an effective reproduction number $R_e$, or the transmissibility 
 
 $R_e$ is calculated by finding the largest eigenvalue from the next-generation matrix with entries $R_{ab}$.
 ```math
-R_{ab} = \left( d^{(a)} + p(1-d^{(a)}) \right) \left( \frac{1}{\gamma}\overline{\nu}(0)\beta^{(a)}M_{ab} \right)
+R_{ab} = \left( d^{(b)} + p(1-d^{(b)}) \right) \left( \frac{1}{\gamma}\overline{\nu}(0)\beta^{(a)}M_{ab} \right)
 ```
 where:
 - $d^{(a)}$ is the probability that an infected individual in age group $a$ develops symptoms
