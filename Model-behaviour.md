@@ -6,10 +6,10 @@ The variant has an effective reproduction number $R_e$, or the transmissibility 
 
 $R_e$ is calculated by finding the largest eigenvalue from the next-generation matrix with entries $R_{ab}$.
 ```math
-R_{ab} = \left( d^{(b)} + p(1-d^{(b)}) \right) \left( \frac{1}{\gamma}\overline{\nu}^{(a)}(0)\beta^{(a)}M_{ab} \right)
+R_{ab} = \left( s^{(b)} + p(1-s^{(b)}) \right) \left( \frac{1}{\gamma}\overline{\nu}^{(a)}(0)\beta^{(a)}M_{ab} \right)
 ```
 where:
-- $d^{(a)}$ is the probability that an infected individual in age group $a$ develops symptoms
+- $s^{(a)}$ is the probability that an infected individual in age group $a$ develops symptoms
 - $p$ is the infectiousness of an asymptomatic infected individual, relative to a symptomatic infected individual
 - $1/\gamma$ is the mean infectious period
 - $\overline{\nu}^{(a)}(0)$ is the average susceptibility of the population in age group $a$ to the new variant at the start of the simulation
@@ -53,30 +53,30 @@ n_x(t) = n^0_x \frac{ \exp(\pi_1\tau_x(t) + \pi_2t_s) + \exp(\pi_2\tau_x(t) + \p
 ```
 where
 - $t_s$ is the period of switching between the fast and slow decays (days)
-- $\pi_1$ and $\pi_2$ rates for the initial period of fast or slow antibody decay, respectively (1/day)
+- $\pi_1$ and $\pi_2$ are rates for the initial period of fast or slow antibody decay, respectively (1/day)
 - $n^0_x$ is the initial immunity level
-  - $n^0_{\nu_1}$ is max immune recognition following vaccination with an existing vaccine
-  - $n^0_{\nu_2}$ is max immune recognition following vaccination with a variant-adapted vaccine, which varies with vaccine efficacy, VE
+  - $n^0_{\nu_1}$ is the maximum immune recognition following vaccination with an existing vaccine
+  - $n^0_{\nu_2}$ is the maximum immune recognition following vaccination with a variant-adapted vaccine, which varies with vaccine efficacy, VE
   - $\text{VE} = \frac{n^0_{v_2}}{n^0_{v_1}}$
-  - $n^0_{i}$ is max immune recognition following infection
+  - $n^0_{i}$ is the maximum immune recognition following infection
 
 
 ### Modelling Patient Behaviour Once Exposed
 
 Once an individual is exposed:
-- the latent period, or the time between when a person is exposed and when they become infectious, $t^*_L$ is drawn from a discretised gamma distribution
+- the latent period, or the time between when a person is exposed and when they become infectious, $t_L$ is drawn from a discretised gamma distribution
   - $L_l = \int_{l-1}^{l+1} (1 - |u-l|)g(u) du$
   - with $l$ days following exposure, chosen such that $l=1$ gives a valid distribution for $L_1$
   - the mean latent period is given as $1/\alpha$ 
-- after the latent period is finished, a sample is taken to determine how long the patient is infectious. The infectious period, $t^*_I$, is drawn from a discretised gamma distribution
+- after the latent period is finished, a sample is taken to determine how long the patient is infectious. The infectious period, $t_I$, is drawn from a discretised gamma distribution
   - $I_l = \int_{l-1}^{l+1} (1 - |u-l|)g(u) du$ with
   - the mean infectious period is given as $1/\gamma$ 
-  - the patient is also determined as either symptomatic or asymptomatic infectious, given as age-dependent probability $d^{(a)}$
+  - the patient is also determined as either symptomatic or asymptomatic infectious, given as age-dependent probability $s^{(a)}$
 
 If a patient is symptomatic infectious:
-- a sample is taken to determine if they are hospitalised, $p_{IH}(t)$
-  - a time is sampled $t^*_H$ from a discretised Weibull distribution which determines the time they were hospitalised
-- a further sample is then taken to determine if they die as a result $p_{HD}(t)$
-  -  if so, a time is sampled $t^*_D$ from a discretised gamma distribution which determines the time they died following hospitalisation
+- a sample is taken to determine if they are hospitalised, $h_i(t)$
+  - a time is sampled $t_H$ from a discretised Weibull distribution which determines the time they were hospitalised
+- a further sample is then taken to determine if they die as a result $d^{(a)}$
+  -  if so, a time is sampled $t_D$ from a discretised gamma distribution which determines the time they died following hospitalisation
 
 Individuals who remain asymptomatic throughout infection and those who have an infectious period will only recover and transition to being susceptible after their infectious period. Individuals who die are removed from the population after time of death.
